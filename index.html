@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arealis Gateway - Real-time Data Streaming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <h1>Arealis Gateway</h1>
+            </div>
+            <div class="user-info">
+                <span class="user-name">Dashboard</span>
+                <div class="status-indicator"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            
+            <!-- Initial Connection Page -->
+            <div id="connection-page" class="page active">
+                <div class="connection-card">
+                    <div class="connection-icon">
+                        <svg width="80" height="80" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M8 2V8H2V2H8ZM22 2V8H16V2H22ZM8 16V22H2V16H8ZM22 16V22H16V16H22ZM10 2H14V8H10V2ZM10 16H14V22H10V16ZM2 10H8V14H2V10ZM16 10H22V14H16V10ZM10 10H14V14H10V10Z" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <h2>Connect to Real-time Data Stream</h2>
+                    <p>Click to connect to real-time transaction stream and start processing live data</p>
+                    <button id="connect-btn" class="connect-button">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2L13.09 8.26L22 9L13.09 9.74L12 16L10.91 9.74L2 9L10.91 8.26L12 2Z" fill="currentColor"/>
+                        </svg>
+                        Connect to Stream
+                    </button>
+                </div>
+            </div>
+
+            <!-- Loading Page -->
+            <div id="loading-page" class="page">
+                <div class="loading-card">
+                    <div class="loading-content">
+                        <div class="loader">
+                            <div class="spinner"></div>
+                        </div>
+                        <h3>Real-time Data Processing</h3>
+                        <div class="progress-steps">
+                            <div class="step" id="step-1">
+                                <div class="step-icon">1</div>
+                                <span>Fetching data...</span>
+                            </div>
+                            <div class="step" id="step-2">
+                                <div class="step-icon">2</div>
+                                <span>Processing the data...</span>
+                            </div>
+                            <div class="step" id="step-3">
+                                <div class="step-icon">3</div>
+                                <span>Clean and deduplication of data...</span>
+                            </div>
+                            <div class="step" id="step-4">
+                                <div class="step-icon">4</div>
+                                <span>Validating the schema...</span>
+                            </div>
+                            <div class="step" id="step-5">
+                                <div class="step-icon">5</div>
+                                <span>Mapping the schema into proper format...</span>
+                            </div>
+                        </div>
+                        <div class="status-text">
+                            <p id="ingestion-status">Ingestion in process...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Page -->
+            <div id="results-page" class="page">
+                <div class="results-header">
+                    <h2>Transaction Data Stream</h2>
+                    <div class="stream-info">
+                        <span class="live-indicator">🔴 Live</span>
+                        <span class="record-count">5 Records Processed</span>
+                    </div>
+                </div>
+                
+                <div class="data-table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Line ID</th>
+                                <th>Beneficiary</th>
+                                <th>IFSC</th>
+                                <th>Amount</th>
+                                <th>Policy Version</th>
+                                <th>Status</th>
+                                <th>Decision Reason</th>
+                                <th>Evidence Ref</th>
+                            </tr>
+                        </thead>
+                        <tbody id="transaction-data">
+                            <!-- Data will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="status-footer">
+                    <div class="status-message success">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9 16.17L4.83 12L3.41 13.41L9 19L21 7L19.59 5.59L9 16.17Z" fill="currentColor"/>
+                        </svg>
+                        <span id="final-status">Ingestion completed</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
